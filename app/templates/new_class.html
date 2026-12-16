@@ -1,0 +1,18 @@
+{{template "header" .}}
+<h1>Create a class</h1>
+<form method="post" action="/classes">
+  <label for="name">Class name</label>
+  <input id="name" name="name" value="{{.Name}}" placeholder="e.g. 5B" required>
+
+  <label for="year_group">Year group</label>
+  <select id="year_group" name="year_group" required>
+    <option value="">Choose a year group</option>
+    {{range .YearGroups}}
+    <option value="{{.}}" {{if eq . $.YearGroup}}selected{{end}}>Year {{.}} (KS{{if le . 2}}1{{else}}2{{end}})</option>
+    {{end}}
+  </select>
+  <p class="muted">Classes cover every subject for their year group.</p>
+
+  <button type="submit">Create class</button>
+</form>
+{{template "footer" .}}
