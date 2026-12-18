@@ -38,6 +38,7 @@ type storeData struct {
 	LastID   int                      `json:"last_id"`
 	Teachers []Teacher                `json:"teachers"`
 	Classes  []Class                  `json:"classes"`
+	Pupils   []Pupil                  `json:"pupils"`
 	Sessions map[string]storedSession `json:"sessions"`
 }
 
