@@ -25,6 +25,9 @@ func (a *App) routes() http.Handler {
 	mux.Handle("GET /{$}", a.requireTeacher(a.dashboard))
 	mux.Handle("GET /classes/new", a.requireTeacher(a.newClassPage))
 	mux.Handle("POST /classes", a.requireTeacher(a.createClass))
+	mux.Handle("GET /classes/{id}", a.requireTeacher(a.classPage))
+	mux.Handle("POST /classes/{id}/pupils", a.requireTeacher(a.addPupil))
+	mux.Handle("POST /classes/{id}/pupils/{studentID}/delete", a.requireTeacher(a.removePupil))
 	// Rejects cross-site POSTs (CSRF) using the browser's Sec-Fetch-Site / Origin headers.
 	return http.NewCrossOriginProtection().Handler(mux)
 }

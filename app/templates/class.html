@@ -1,0 +1,35 @@
+{{template "header" .}}
+<p><a href="/">← Your classes</a></p>
+<h1>{{.Class.Name}}</h1>
+<p class="muted">Year {{.Class.YearGroup}} · KS{{.Class.KeyStage}} · {{len .Class.Subjects}} subjects</p>
+
+<h2>Pupils</h2>
+{{if .Pupils}}
+<table class="roster">
+  <thead><tr><th>Name</th><th>Student ID</th><th></th></tr></thead>
+  <tbody>
+    {{range .Pupils}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td><code>{{.StudentID}}</code></td>
+      <td>
+        <form method="post" action="/classes/{{$.Class.ID}}/pupils/{{.StudentID}}/delete">
+          <button type="submit" class="link">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="muted">No pupils yet.</p>
+{{end}}
+
+<h2>Add a pupil</h2>
+<p class="muted">First name or initials only, e.g. "Sam" or "Sam B". A Student ID is created automatically.</p>
+<form method="post" action="/classes/{{.Class.ID}}/pupils">
+  <label for="name">First name or initials</label>
+  <input id="name" name="name" value="{{.PupilName}}" maxlength="20" autocomplete="off" required>
+  <button type="submit">Add pupil</button>
+</form>
+{{template "footer" .}}

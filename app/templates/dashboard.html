@@ -4,7 +4,7 @@
 <ul class="classes">
   {{range .Classes}}
   <li>
-    <strong>{{.Name}}</strong><br>
+    <strong><a href="/classes/{{.ID}}">{{.Name}}</a></strong><br>
     <span class="muted">Year {{.YearGroup}} · KS{{.KeyStage}} · {{len .Subjects}} subjects</span>
   </li>
   {{end}}
